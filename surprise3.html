@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f4f1" />
+  <meta name="description" content="A little birthday note, made just for you." />
+  <meta property="og:title" content="A Little Note · A Little Birthday Surprise" />
+  <meta property="og:description" content="A little birthday note, made just for you." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23bd7188'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='32' fill='%23fff8f4'%3E%E2%99%A1%3C/text%3E%3C/svg%3E" />
+  <title>A Little Note · A Little Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="balloon-layer" id="balloon-layer" aria-hidden="true"></div>
+  <div class="ambient ambient--top" aria-hidden="true"></div>
+  <div class="ambient ambient--bottom" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Little moments home">
+        <span class="wordmark__icon" aria-hidden="true">l.</span>
+        <span class="wordmark__text">little moments<span>made to be remembered</span></span>
+      </a>
+      <div class="header-note"><span class="header-note__dot"></span> A private little surprise</div>
+    </header>
+
+    <nav class="step-progress" aria-label="Surprise progress">
+      <ol class="step-progress__list">
+        <li class="step-progress__item step-progress__item--done"><span class="step-progress__dot">✓</span><span>Welcome</span></li>
+        <li class="step-progress__item step-progress__item--done"><span class="step-progress__dot">✓</span><span>Special Day</span></li>
+        <li class="step-progress__item step-progress__item--done"><span class="step-progress__dot">✓</span><span>Unlock</span></li>
+        <li class="step-progress__item step-progress__item--active" aria-current="step"><span class="step-progress__dot">4</span><span>Surprise</span></li>
+        <li class="step-progress__item"><span class="step-progress__dot">5</span><span>Feedback</span></li>
+      </ol>
+    </nav>
+
+    <div class="experience">
+      <aside class="art-panel" aria-label="A birthday song and photo surprise">
+        <div class="art-panel__top">
+          <span class="art-panel__seal" aria-hidden="true">♡</span>
+          <span>THE LITTLE SURPRISE</span>
+          <span class="art-panel__number">NO. 01</span>
+        </div>
+        <div class="artwork">
+          <div class="artwork__scene" aria-hidden="true">
+            <span class="artwork__orbit artwork__orbit--outer"></span>
+            <span class="artwork__orbit artwork__orbit--inner"></span>
+            <span class="artwork__star artwork__star--one">✦</span>
+            <span class="artwork__star artwork__star--two">✧</span>
+            <span class="artwork__star artwork__star--three">✦</span>
+            <span class="artwork__petal artwork__petal--one"></span>
+            <span class="artwork__petal artwork__petal--two"></span>
+            <span class="artwork__petal artwork__petal--three"></span>
+            <div class="gift">
+              <span class="gift__lid"></span>
+              <span class="gift__box"></span>
+              <span class="gift__ribbon"></span>
+              <span class="gift__bow gift__bow--left"></span>
+              <span class="gift__bow gift__bow--right"></span>
+              <span class="gift__heart">♡</span>
+            </div>
+          </div>
+          <figure class="gift-photo">
+            <img src="ab67616d0000b273fcf37caa34b7cdf73948f2e9.jfif" alt="A special birthday surprise photo" />
+            <figcaption>Just for you ♡</figcaption>
+          </figure>
+        </div>
+        <div class="art-panel__message">
+          <p class="art-panel__eyebrow">A MOMENT TO KEEP</p>
+          <p>A melody, just for you ♡</p>
+          <div class="song-control" id="song-control" hidden>
+            <button
+              class="song-control__button"
+              id="song-toggle"
+              type="button"
+              aria-label="Play birthday song"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">♫</span>
+              <span id="song-button-label">Play our song</span>
+            </button>
+            <p class="song-control__status" id="song-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+        <span class="art-panel__caption">PREPARED WITH LOVE · OPEN WHEN READY</span>
+        <audio id="birthday-song" preload="auto" src="birthday-song.mp3"></audio>
+      </aside>
+
+      <div class="experience__content">
+        <section class="screen screen--active screen--surprise" id="surprise-screen" aria-labelledby="surprise-title">
+          <p class="content-kicker"><span></span> A little note for you</p>
+          <h1 id="surprise-title" tabindex="-1">You make life a little more <em>lovely.</em></h1>
+          <button class="skip-typing-button" id="skip-typing-button" type="button">Skip message animation</button>
+          <div class="birthday-wish" id="birthday-wish" aria-live="off">
+            <p>Happyyyy Birthdayyyy meri jaan ❤️😭🫶🏻</p>
+            <p>First of alllll, I just wanna say ki I'm so lucky to have you in my life. I honestly don't know ki kaha se start karu because there is so much I wanna say to you but words are never enough to explain how much you mean to me. ❤️</p>
+            <p>You are not just a person in my life, you are someone who makes my normal days special. Tumse baat karna, tumhara pagalpan, tumhari cute si harkate, tumhara gussa, everything is special to me. Kabhi kabhi sochta hu ki how did I get so lucky to have someone like you. 🥹❤️</p>
+            <p>I know mai perfect nahi hu, kabhi kabhi stupid baate karta hu, kabhi tumhe irritate karta hu, kabhi bina baat ke argue bhi kar leta hu 😭 but trust me, one thing I never want is to make you feel unloved or unimportant. You deserve all the happiness in this world and I really wish ki tumhari life me kabhi kisi cheez ki kami na ho.</p>
+            <p>I hope this new year of your life brings you lots of happiness, success, good health and everything you have ever wished for. I wish ki tumhare sare dreams pure ho, tum hamesha haste raho and tumhe kabhi apne aap par doubt na ho. Never stop being the person you are because you're genuinely so special. ❤️</p>
+            <p>And listen, no matter how many fights we have, kitni bhi baar hum ek dusre se naraz ho jaye, I hope we never stop choosing each other. I want to make more memories with you, laugh with you over the most stupid things, celebrate your little achievements and be there for you when things aren't going right.</p>
+            <p>I may not always know the perfect things to say, and sometimes I fail to express my feelings properly, but please never think that you are not important to me. You mean more than you probably realise. I want to see you happy, achieve everything you dream of and become the person you always wanted to be.</p>
+            <p>Bas ek hi wish hai ki tumhari smile kabhi kam na ho and life tumhe hamesha beautiful reasons de smile karne ke liye. And I hope ki tumhara har birthday isse bhi jyada special ho. 🥺</p>
+            <p>Thankyou for coming into my life and making it a little more beautiful. Thankyou for being YOU. I don't know what the future holds, but I really want to make lots of beautiful memories with you.</p>
+            <p>Once again, Happyyyy Birthdayyyyy my favourite personnnn, my cutieee, my happinesssss. 😭❤️🫂</p>
+            <p>I LOVE YOU SO MUCHHHH ❤️🎀</p>
+            <p>Enjoy your day to the fullest because today is all about YOUUUU!! 🥹💗</p>
+          </div>
+          <div class="content-signoff">
+            <span class="content-signoff__line"></span>
+            <span>today, tomorrow, always</span>
+            <span class="content-signoff__heart" aria-hidden="true">♡</span>
+          </div>
+          <a class="button feedback-link" href="feedback4.html">
+            <span>Leave a little feedback</span>
+            <span class="button__arrow" aria-hidden="true">↗</span>
+          </a>
+        </section>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>MADE WITH CARE</span>
+      <span class="page-footer__flower" aria-hidden="true">✿</span>
+      <span>SEALED WITH LOVE</span>
+    </footer>
+  </main>
+
+  <dialog class="error-dialog song-prompt" id="birthday-audio-dialog" aria-labelledby="birthday-audio-title">
+    <span class="error-dialog__icon" aria-hidden="true">♫</span>
+    <p class="error-dialog__eyebrow">A LITTLE MELODY</p>
+    <h2 id="birthday-audio-title">Your song is waiting</h2>
+    <p class="error-dialog__copy">Tap below to play the song, then enjoy your birthday surprise.</p>
+    <button class="button error-dialog__button" id="play-and-continue" type="button" autofocus>
+      Play song &amp; continue <span class="button__arrow" aria-hidden="true">↗</span>
+    </button>
+  </dialog>
+</body>
+
+</html>
