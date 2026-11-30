@@ -1,4 +1,3 @@
-
 "use strict";
 
 const beginButton = document.querySelector("#begin-button");
@@ -7,12 +6,6 @@ const surpriseScreen = document.querySelector("#surprise-screen");
 const birthdayWish = document.querySelector("#birthday-wish");
 const skipTypingButton = document.querySelector("#skip-typing-button");
 const artPanel = document.querySelector(".art-panel");
-const balloonLayer = document.querySelector("#balloon-layer");
-const birthdaySong = document.querySelector("#birthday-song");
-const songControl = document.querySelector("#song-control");
-const songToggle = document.querySelector("#song-toggle");
-const songButtonLabel = document.querySelector("#song-button-label");
-const songStatus = document.querySelector("#song-status");
 const feedbackForm = document.querySelector("#feedback-form");
 const feedbackStatus = document.querySelector("#feedback-status");
 const dateForm = document.querySelector("#date-form");
@@ -26,134 +19,10 @@ const calendarGrid = document.querySelector("#calendar-grid");
 const dateFeedback = document.querySelector("#date-feedback");
 const errorDialog = document.querySelector("#date-error-dialog");
 const closeErrorDialogButton = document.querySelector("#close-error-dialog");
-const birthdayAudioDialog = document.querySelector("#birthday-audio-dialog");
-const playAndContinueButton = document.querySelector("#play-and-continue");
 const calendarYear = new Date().getFullYear();
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const balloonColors = ["pink", "rose", "peach", "white"];
 
 let selectedDate = null;
-
-function createBalloon(celebration = false) {
-  const balloon = document.createElement("span");
-  const body = document.createElement("span");
-  const string = document.createElement("span");
-  const drift = Math.round(Math.random() * 100 - 50);
-
-  balloon.className = `balloon balloon--${balloonColors[Math.floor(Math.random() * balloonColors.length)]}`;
-  if (celebration) {
-    balloon.classList.add("balloon--celebration");
-  }
-  balloon.setAttribute("aria-hidden", "true");
-  balloon.style.setProperty("--balloon-left", `${Math.random() * 96}%`);
-  balloon.style.setProperty(
-    "--balloon-duration",
-    `${celebration ? 5 + Math.random() * 3 : 18 + Math.random() * 14}s`,
-  );
-  balloon.style.setProperty(
-    "--balloon-delay",
-    celebration ? `${Math.random() * 0.8}s` : `${-Math.random() * 28}s`,
-  );
-  balloon.style.setProperty(
-    "--balloon-size",
-    celebration ? `${0.8 + Math.random() * 0.65}` : `${0.65 + Math.random() * 0.55}`,
-  );
-  balloon.style.setProperty("--balloon-drift-mid", `${drift}px`);
-  balloon.style.setProperty("--balloon-drift-end", `${-drift * 0.55}px`);
-
-  body.className = "balloon__body";
-  string.className = "balloon__string";
-  balloon.append(body, string);
-
-  if (celebration) {
-    if (prefersReducedMotion) {
-      window.setTimeout(() => balloon.remove(), 3200);
-    } else {
-      balloon.addEventListener("animationend", () => balloon.remove(), { once: true });
-    }
-  }
-
-  return balloon;
-}
-
-function createFloatingDetail(symbol, type, celebration = false) {
-  const detail = document.createElement("span");
-  detail.className = `floating-detail floating-detail--${type}`;
-  detail.textContent = symbol;
-  detail.setAttribute("aria-hidden", "true");
-  detail.style.setProperty("--balloon-left", `${Math.random() * 96}%`);
-  detail.style.setProperty(
-    "--balloon-duration",
-    `${celebration ? 4 + Math.random() * 3 : 16 + Math.random() * 12}s`,
-  );
-  detail.style.setProperty(
-    "--balloon-delay",
-    celebration ? `${Math.random() * 0.7}s` : `${-Math.random() * 22}s`,
-  );
-  detail.style.setProperty("--balloon-drift-mid", `${Math.round(Math.random() * 90 - 45)}px`);
-  detail.style.setProperty("--balloon-drift-end", `${Math.round(Math.random() * 70 - 35)}px`);
-
-  if (celebration) {
-    detail.classList.add("floating-detail--celebration");
-    if (prefersReducedMotion) {
-      window.setTimeout(() => detail.remove(), 3200);
-    } else {
-      detail.addEventListener("animationend", () => detail.remove(), { once: true });
-    }
-  }
-
-  return detail;
-}
-
-function createFallingParticle(symbol, type) {
-  const particle = document.createElement("span");
-  particle.className = `falling-particle falling-particle--${type}`;
-  particle.textContent = symbol;
-  particle.setAttribute("aria-hidden", "true");
-  particle.style.setProperty("--fall-left", `${Math.random() * 96}%`);
-  particle.style.setProperty("--fall-duration", `${5.8 + Math.random() * 2.2}s`);
-  particle.style.setProperty("--fall-delay", `${Math.random() * 0.45}s`);
-  particle.style.setProperty("--fall-drift", `${Math.round(Math.random() * 140 - 70)}px`);
-  particle.style.setProperty("--fall-rotation", `${Math.round(Math.random() * 720 - 360)}deg`);
-  particle.addEventListener("animationend", () => particle.remove(), { once: true });
-
-  return particle;
-}
-
-function releaseCelebration() {
-  const fragment = document.createDocumentFragment();
-
-  for (let index = 0; index < 30; index += 1) {
-    fragment.append(createBalloon(true));
-  }
-
-  for (let index = 0; index < 9; index += 1) {
-    fragment.append(createFloatingDetail(index % 2 === 0 ? "♡" : "✦", index % 2 === 0 ? "heart" : "sparkle", true));
-  }
-
-  for (let index = 0; index < 20; index += 1) {
-    fragment.append(createFallingParticle("🌹", "rose"));
-    fragment.append(createFallingParticle("♥", "heart"));
-  }
-
-  const confettiColors = ["#e8a5b8", "#f3c6b6", "#d8b4d8", "#f7e0c8", "#c87992", "#fff6ee"];
-  for (let index = 0; index < 36; index += 1) {
-    const confetti = document.createElement("span");
-    confetti.className = "confetti-particle";
-    confetti.setAttribute("aria-hidden", "true");
-    confetti.style.setProperty("--confetti-left", `${Math.random() * 100}%`);
-    confetti.style.setProperty("--confetti-size", `${7 + Math.random() * 7}px`);
-    confetti.style.setProperty("--confetti-color", confettiColors[index % confettiColors.length]);
-    confetti.style.setProperty("--confetti-duration", `${3.4 + Math.random() * 2.4}s`);
-    confetti.style.setProperty("--confetti-delay", `${Math.random() * 0.8}s`);
-    confetti.style.setProperty("--confetti-drift", `${Math.round(Math.random() * 160 - 80)}px`);
-    confetti.style.setProperty("--confetti-rotate", `${Math.round(Math.random() * 900 - 450)}deg`);
-    confetti.addEventListener("animationend", () => confetti.remove(), { once: true });
-    fragment.append(confetti);
-  }
-
-  balloonLayer.append(fragment);
-}
 
 function typeBirthdayWish() {
   if (!birthdayWish) {
@@ -210,14 +79,6 @@ function typeBirthdayWish() {
     }, { once: true });
   }
   typeNextWord();
-}
-
-for (let index = 0; index < 8; index += 1) {
-  balloonLayer.append(createBalloon());
-}
-
-for (let index = 0; index < 5; index += 1) {
-  balloonLayer.append(createFloatingDetail(index % 2 === 0 ? "♡" : "✧", index % 2 === 0 ? "heart" : "sparkle"));
 }
 
 function renderCalendarDays(month) {
@@ -299,14 +160,13 @@ if (beginButton) {
 
 if (openGiftButton) {
   openGiftButton.addEventListener("click", () => {
-    window.location.href = "surprise3.html?playPrompt=1";
+    window.location.href = "surprise3.html";
   });
 }
 
-if (datePickerTrigger && calendarPopover && calendarMonth && dateForm) {
+if (datePickerTrigger && calendarPopover && calendarMonth && dateForm && datePicker && calendarDays && calendarGrid) {
   datePickerTrigger.addEventListener("click", () => {
     dateFeedback.textContent = "";
-
     if (calendarPopover.hidden) {
       openCalendar();
     } else {
@@ -393,104 +253,5 @@ if (feedbackForm && feedbackStatus) {
 
 if (surpriseScreen && artPanel) {
   artPanel.classList.add("art-panel--opening");
-  releaseCelebration();
   typeBirthdayWish();
-
-  if (birthdaySong && songControl && songToggle && songButtonLabel && songStatus) {
-    const showSongStatus = (message) => {
-      songStatus.textContent = message;
-      songStatus.hidden = false;
-    };
-
-    const startBirthdaySong = async () => {
-      try {
-        await birthdaySong.play();
-      } catch (error) {
-        songControl.hidden = false;
-        songToggle.setAttribute("aria-pressed", "false");
-        songToggle.setAttribute("aria-label", "Play birthday song");
-        songButtonLabel.textContent = "Tap to play song";
-        showSongStatus("Tap the button to start the song.");
-
-        if (!(error instanceof DOMException && error.name === "NotAllowedError")) {
-          songStatus.textContent = "The song could not be started. Tap to try again.";
-          console.error("The birthday song could not be started.", error);
-        }
-      }
-    };
-
-    songToggle.addEventListener("click", () => {
-      if (birthdaySong.paused) {
-        void startBirthdaySong();
-      } else {
-        birthdaySong.pause();
-      }
-    });
-
-    birthdaySong.addEventListener("play", () => {
-      songControl.hidden = false;
-      songToggle.classList.add("is-playing");
-      songToggle.setAttribute("aria-pressed", "true");
-      songToggle.setAttribute("aria-label", "Pause birthday song");
-      songButtonLabel.textContent = "Pause song";
-      showSongStatus("Now playing for you.");
-    });
-
-    birthdaySong.addEventListener("pause", () => {
-      if (birthdaySong.ended) {
-        return;
-      }
-
-      songControl.hidden = false;
-      songToggle.classList.remove("is-playing");
-      songToggle.setAttribute("aria-pressed", "false");
-      songToggle.setAttribute("aria-label", "Play birthday song");
-      songButtonLabel.textContent = "Play song";
-      showSongStatus("Song paused.");
-    });
-
-    birthdaySong.addEventListener("ended", () => {
-      songToggle.classList.remove("is-playing");
-      songToggle.setAttribute("aria-pressed", "false");
-      songToggle.setAttribute("aria-label", "Play birthday song again");
-      songButtonLabel.textContent = "Play again";
-      showSongStatus("Play the song again anytime.");
-    });
-
-    birthdaySong.addEventListener("error", () => {
-      songControl.hidden = false;
-      songToggle.setAttribute("aria-pressed", "false");
-      songToggle.setAttribute("aria-label", "Try to play birthday song again");
-      songButtonLabel.textContent = "Try song again";
-      showSongStatus("The MP3 could not be loaded. Check the website folder.");
-      console.error("The birthday MP3 failed to load.", birthdaySong.error);
-    });
-
-    const shouldPromptForSong = new URLSearchParams(window.location.search).get("playPrompt") === "1";
-
-    if (shouldPromptForSong && birthdayAudioDialog && playAndContinueButton) {
-      birthdayAudioDialog.showModal();
-      playAndContinueButton.addEventListener("click", () => {
-        void startBirthdaySong();
-        birthdayAudioDialog.close();
-        surpriseScreen.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-        document.querySelector("#surprise-title")?.focus({ preventScroll: true });
-      }, { once: true });
-    }
-  }
-}
-
-if (artPanel && !prefersReducedMotion) {
-  const artwork = artPanel.querySelector(".artwork");
-  if (artwork) {
-    artPanel.addEventListener("pointermove", (event) => {
-      const rect = artPanel.getBoundingClientRect();
-      const offsetX = ((event.clientX - rect.left) / rect.width - 0.5) * 14;
-      const offsetY = ((event.clientY - rect.top) / rect.height - 0.5) * 14;
-      artwork.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
-    });
-    artPanel.addEventListener("pointerleave", () => {
-      artwork.style.transform = "";
-    });
-  }
 }
